@@ -45,7 +45,7 @@
     /* ---------- Logo lockup ---------- */
     .lockup {
       position: relative;
-      font-size: clamp(2.4rem, 9vw, 7.5rem);
+      font-size: clamp(1.4rem, 10.5vw, 7.5rem);
       line-height: 1;
       padding: 0.9em 0;
     }
@@ -106,6 +106,69 @@
       opacity: 0;
       animation: fade .9s ease 1.7s forwards;
     }
+    /* ---------- Signup ---------- */
+    .signup {
+      margin-top: 2.6rem;
+      width: 100%;
+      max-width: 30rem;
+      opacity: 0;
+      animation: fade .9s ease 2s forwards;
+    }
+    .signup h2 {
+      font-size: 1rem;
+      font-weight: 500;
+      margin-bottom: 0.9rem;
+    }
+    .signup .row {
+      display: flex;
+      gap: 0.5rem;
+    }
+    .signup input[type=email] {
+      flex: 1;
+      min-width: 0;
+      font: inherit;
+      font-size: 1rem;
+      padding: 0.8rem 1rem;
+      border: 1.5px solid #d6d9de;
+      border-radius: 10px;
+      background: #fff;
+      color: var(--ink);
+      transition: border-color .2s;
+    }
+    .signup input[type=email]:focus { outline: none; border-color: var(--teal); }
+    .signup button {
+      font: inherit;
+      font-size: 0.95rem;
+      font-weight: 500;
+      padding: 0.8rem 1.3rem;
+      border: 0;
+      border-radius: 10px;
+      background: var(--ink);
+      color: #fff;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background .2s;
+    }
+    .signup button:hover { background: var(--teal); }
+    .signup button:disabled { opacity: .6; cursor: default; }
+    .signup .beta {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-top: 0.9rem;
+      font-size: 0.9rem;
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .signup .beta input { accent-color: var(--teal); width: 1rem; height: 1rem; }
+    .signup .hp { position: absolute; left: -9999px; }
+    .signup .msg { margin-top: 0.9rem; font-size: 0.92rem; min-height: 1.4em; }
+    .signup .msg.ok { color: var(--teal); }
+    .signup .msg.err { color: #b42318; }
+    @media (max-width: 480px) {
+      .signup .row { flex-direction: column; }
+    }
+
     footer {
       padding: 2rem;
       text-align: center;
@@ -139,8 +202,58 @@
     </h1>
     <p class="eyebrow">Coming soon</p>
     <p class="tagline">Audio plug-ins for producers and mix engineers. The shop is on its way.</p>
+
+    <form class="signup" id="signup" novalidate>
+      <h2>Interested in the beta? Leave your email for news.</h2>
+      <div class="row">
+        <label for="email" class="hp">Email address</label>
+        <input type="email" id="email" name="email" placeholder="you@example.com" autocomplete="email" required>
+        <button type="submit">Notify me</button>
+      </div>
+      <label class="beta"><input type="checkbox" name="beta_tester" value="yes" checked> I'd like to join the beta</label>
+      <input class="hp" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <p class="msg" id="msg" role="status" aria-live="polite"></p>
+    </form>
   </main>
   <footer>&copy; <span id="y">2026</span> Polypan Audio</footer>
-  <script>document.getElementById('y').textContent = new Date().getFullYear();</script>
+  <script>
+    document.getElementById('y').textContent = new Date().getFullYear();
+
+    // Formspree form endpoint: replace YOUR_FORM_ID with the ID from formspree.io
+    const FORM_ENDPOINT = 'https://formspree.io/f/YOUR_FORM_ID';
+
+    const form = document.getElementById('signup');
+    const msg = document.getElementById('msg');
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const email = form.email.value.trim();
+      msg.className = 'msg';
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        msg.textContent = 'Please enter a valid email address.';
+        msg.classList.add('err');
+        form.email.focus();
+        return;
+      }
+      const btn = form.querySelector('button');
+      btn.disabled = true;
+      msg.textContent = 'Sending…';
+      try {
+        const res = await fetch(FORM_ENDPOINT, {
+          method: 'POST',
+          headers: { 'Accept': 'application/json' },
+          body: new FormData(form)
+        });
+        if (!res.ok) throw new Error(res.status);
+        form.reset();
+        msg.textContent = 'Thanks! You’re on the list.';
+        msg.classList.add('ok');
+      } catch (err) {
+        msg.textContent = 'Something went wrong. Please try again later.';
+        msg.classList.add('err');
+      } finally {
+        btn.disabled = false;
+      }
+    });
+  </script>
 </body>
 </html>
