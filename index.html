@@ -221,8 +221,9 @@
   <script>
     document.getElementById('y').textContent = new Date().getFullYear();
 
-    // Formspree form endpoint: replace YOUR_FORM_ID with the ID from formspree.io
-    const FORM_ENDPOINT = 'https://formspree.io/f/YOUR_FORM_ID';
+    // FormSubmit (formsubmit.co) emails each signup to this address. No account needed;
+    // the very first submission sends an activation email that must be confirmed once.
+    const FORM_ENDPOINT = 'https://formsubmit.co/ajax/hello@polypanaudio.com';
 
     const form = document.getElementById('signup');
     const msg = document.getElementById('msg');
@@ -236,25 +237,26 @@
         form.email.focus();
         return;
       }
-      if (FORM_ENDPOINT.includes('YOUR_FORM_ID')) {
-        // No form service connected yet: send the signup by email instead.
-        const beta = form.beta_tester.checked ? 'Yes' : 'No';
-        const body = `Please add me to the Polypan Audio list.\n\nEmail: ${email}\nInterested in the beta: ${beta}`;
-        location.href = `mailto:hello@polypanaudio.com?subject=${encodeURIComponent('Polypan Audio signup')}&body=${encodeURIComponent(body)}`;
-        msg.textContent = 'Your email app should open: just hit send. Thanks!';
-        msg.classList.add('ok');
-        return;
-      }
+      const beta = form.beta_tester.checked ? 'Yes' : 'No';
       const btn = form.querySelector('button');
       btn.disabled = true;
       msg.textContent = 'Sending…';
       try {
         const res = await fetch(FORM_ENDPOINT, {
           method: 'POST',
-          headers: { 'Accept': 'application/json' },
-          body: new FormData(form)
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+          body: JSON.stringify({
+            email: email,
+            beta: beta,
+            _subject: `New signup: ${email} (beta: ${beta})`,
+            _replyto: email,
+            _template: 'table',
+            _captcha: 'false',
+            _honey: form._gotcha.value
+          })
         });
-        if (!res.ok) throw new Error(res.status);
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok || String(data.success) === 'false') throw new Error(data.message || res.status);
         form.reset();
         msg.textContent = 'Thanks! You’re on the list.';
         msg.classList.add('ok');
