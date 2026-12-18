@@ -176,6 +176,8 @@
       color: var(--muted);
       letter-spacing: 0.04em;
     }
+    footer a { color: inherit; text-decoration: none; border-bottom: 1px solid #d6d9de; }
+    footer a:hover { color: var(--teal); border-color: var(--teal); }
 
     @keyframes draw { to { stroke-dashoffset: 0; } }
     @keyframes fade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
@@ -215,7 +217,7 @@
       <p class="msg" id="msg" role="status" aria-live="polite"></p>
     </form>
   </main>
-  <footer>&copy; <span id="y">2026</span> Polypan Audio</footer>
+  <footer>&copy; <span id="y">2026</span> Polypan Audio &middot; <a href="mailto:hello@polypanaudio.com">hello@polypanaudio.com</a></footer>
   <script>
     document.getElementById('y').textContent = new Date().getFullYear();
 
@@ -232,6 +234,15 @@
         msg.textContent = 'Please enter a valid email address.';
         msg.classList.add('err');
         form.email.focus();
+        return;
+      }
+      if (FORM_ENDPOINT.includes('YOUR_FORM_ID')) {
+        // No form service connected yet: send the signup by email instead.
+        const beta = form.beta_tester.checked ? 'Yes' : 'No';
+        const body = `Please add me to the Polypan Audio list.\n\nEmail: ${email}\nInterested in the beta: ${beta}`;
+        location.href = `mailto:hello@polypanaudio.com?subject=${encodeURIComponent('Polypan Audio signup')}&body=${encodeURIComponent(body)}`;
+        msg.textContent = 'Your email app should open: just hit send. Thanks!';
+        msg.classList.add('ok');
         return;
       }
       const btn = form.querySelector('button');
