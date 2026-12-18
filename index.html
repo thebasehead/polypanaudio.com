@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Polypan Audio — Coming Soon</title>
+  <meta name="description" content="Polypan Audio makes audio plug-ins. Our shop is coming soon.">
+  <meta property="og:title" content="Polypan Audio — Coming Soon">
+  <meta property="og:description" content="Audio plug-ins. Our shop is coming soon.">
+  <meta property="og:url" content="https://polypanaudio.com/">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #15181d;
+      --teal: #2a6b73;
+      --muted: #6b7280;
+      --bg: #ffffff;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { height: 100%; }
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: Inter, "Helvetica Neue", Arial, sans-serif;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+    main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 8vh 6vw;
+      text-align: center;
+    }
+
+    /* ---------- Logo lockup ---------- */
+    .lockup {
+      position: relative;
+      font-size: clamp(2.4rem, 9vw, 7.5rem);
+      line-height: 1;
+      padding: 0.9em 0;
+    }
+    .wave {
+      position: absolute;
+      left: -12%;
+      width: 124%;
+      top: 0;
+      height: 100%;
+      overflow: visible;
+      pointer-events: none;
+    }
+    .wave path {
+      fill: none;
+      stroke: var(--teal);
+      stroke-width: 2.2;
+      vector-effect: non-scaling-stroke;
+      stroke-linecap: round;
+      stroke-dasharray: 1;
+      stroke-dashoffset: 1;
+      animation: draw 2.4s cubic-bezier(.6,.05,.3,1) .2s forwards;
+    }
+    .word {
+      position: relative;
+      white-space: nowrap;
+      letter-spacing: 0.01em;
+    }
+    .word .poly { font-weight: 700; }
+    .word .audio { font-weight: 400; margin-left: 0.18em; }
+    .o-mark {
+      display: inline-block;
+      width: 0.76em;
+      height: 0.76em;
+      margin: 0 0.02em -0.015em;
+      vertical-align: baseline;
+    }
+    .o-mark .ring-a { transform-origin: 50px 50px; animation: spin 24s linear infinite; }
+    .o-mark .ring-b { transform-origin: 50px 50px; animation: spin 36s linear infinite reverse; }
+
+    /* ---------- Text ---------- */
+    .eyebrow {
+      margin-top: 1.5rem;
+      font-size: 0.8rem;
+      font-weight: 500;
+      letter-spacing: 0.32em;
+      text-transform: uppercase;
+      color: var(--teal);
+      opacity: 0;
+      animation: fade .9s ease 1.4s forwards;
+    }
+    .tagline {
+      margin-top: 0.9rem;
+      max-width: 34rem;
+      font-size: clamp(1rem, 1.6vw, 1.15rem);
+      line-height: 1.6;
+      text-wrap: balance;
+      color: var(--muted);
+      opacity: 0;
+      animation: fade .9s ease 1.7s forwards;
+    }
+    footer {
+      padding: 2rem;
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--muted);
+      letter-spacing: 0.04em;
+    }
+
+    @keyframes draw { to { stroke-dashoffset: 0; } }
+    @keyframes fade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    @media (prefers-reduced-motion: reduce) {
+      .wave path { animation: none; stroke-dashoffset: 0; }
+      .eyebrow, .tagline { animation: none; opacity: 1; }
+      .o-mark .ring-a, .o-mark .ring-b { animation: none; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1 class="lockup" aria-label="Polypan Audio">
+      <svg class="wave" viewBox="0 0 2000 400" preserveAspectRatio="none" aria-hidden="true">
+        <path pathLength="1" d="M0 232 C 90 232, 150 260, 210 320 S 300 400, 330 372 C 400 330, 430 170, 500 60 S 600 -30, 650 60 C 720 190, 760 330, 870 342 C 990 352, 1080 270, 1180 216 S 1290 190, 1350 240 C 1410 290, 1460 300, 1520 280 C 1580 260, 1620 200, 1690 196 C 1760 192, 1850 232, 2000 232"/>
+      </svg>
+      <span class="word" aria-hidden="true"><span class="poly">P<svg class="o-mark" viewBox="0 0 100 100">
+          <circle cx="50" cy="50" r="44" fill="#fff" stroke="currentColor" stroke-width="11"/>
+          <circle class="ring-a" cx="50" cy="50" r="29" fill="none" stroke="var(--teal)" stroke-width="3.6" stroke-linecap="round" pathLength="100" stroke-dasharray="19 6" stroke-dashoffset="3"/>
+          <circle class="ring-b" cx="50" cy="50" r="19.5" fill="none" stroke="var(--teal)" stroke-width="3.6" stroke-linecap="round" pathLength="100" stroke-dasharray="18 7" stroke-dashoffset="-9.5"/>
+        </svg>LYPAN</span><span class="audio">AUDIO</span></span>
+    </h1>
+    <p class="eyebrow">Coming soon</p>
+    <p class="tagline">Audio plug-ins for producers and mix engineers. The shop is on its way.</p>
+  </main>
+  <footer>&copy; <span id="y">2026</span> Polypan Audio</footer>
+  <script>document.getElementById('y').textContent = new Date().getFullYear();</script>
+</body>
+</html>
