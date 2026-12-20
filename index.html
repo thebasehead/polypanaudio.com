@@ -221,9 +221,9 @@
   <script>
     document.getElementById('y').textContent = new Date().getFullYear();
 
-    // FormSubmit (formsubmit.co) emails each signup to this address. No account needed;
-    // the very first submission sends an activation email that must be confirmed once.
-    const FORM_ENDPOINT = 'https://formsubmit.co/ajax/hello@polypanaudio.com';
+    // Google Apps Script web app (see google-apps-script/signup.gs): adds each signup
+    // to a Google Sheet and emails it. Paste the deployment's /exec URL here.
+    const FORM_ENDPOINT = 'https://script.google.com/macros/s/AKfycbxgiCUP4hj29y05d4m8thq2qcIcgTyzSNDw_TD0eW7Kn1Vytxvp0vbXrErY0vv5t6Zv/exec';
 
     const form = document.getElementById('signup');
     const msg = document.getElementById('msg');
@@ -244,14 +244,12 @@
       try {
         const res = await fetch(FORM_ENDPOINT, {
           method: 'POST',
-          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-          body: JSON.stringify({
+          // Form-encoded body keeps this a "simple" request, so the browser
+          // sends no CORS preflight (Apps Script can't answer one).
+          body: new URLSearchParams({
             email: email,
             beta: beta,
-            _subject: `New signup: ${email} (beta: ${beta})`,
-            _replyto: email,
-            _template: 'table',
-            _captcha: 'false',
+            page: location.href,
             _honey: form._gotcha.value
           })
         });
